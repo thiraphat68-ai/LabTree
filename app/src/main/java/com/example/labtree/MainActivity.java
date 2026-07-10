@@ -1,7 +1,10 @@
 package com.example.labtree;
 
+import android.util.Log;
+import java.util.List;
+import java.util.ArrayList;
+        //import บรรทัด3-5
 import android.os.Bundle;
-
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
@@ -20,24 +23,29 @@ public class MainActivity extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
-        Note note1 = new Note();
-        Note note2 = new Note();
-        User userA = new User();
+    //การทำงานของ TextNote
+    TextNote myText = new TextNote();
+    myText.setTitle("เขียนโค้ดสนุกมาก");
+    myText.setContent("แต่เข้าใจยากไปนิดนึง");
 
-        note1.title = "Coding";
-        note1.content = "ClassCode";
-        note1.createdDate = "3 July 2026";
-        note1.getSummary();
+    //การทำงานของ checkList
+    CheckListNote myTask = new CheckListNote();
+    myTask.setTitle("การเป็นคนปกติ");
 
-        note2.title = "Hoh!";
-        note2.content = "Haha";
-        note2.createdDate = "3 July 2026";
-        note2.getSummary();
+    List<String> normalHuman = new ArrayList<>();
+    normalHuman.add("ไม่แปลงร่าง");
+    normalHuman.add("ไม่ตะโกนเรื่องไร้สาระ");
+    normalHuman.add("ไม่รู้แล้ว ขอให้ทุกคนเป็นคนปกติ");
+    myTask.setCheckList(normalHuman);
 
-        userA.name = "Yah!";
-        userA.id = "6812247063";
-        userA.password = "1234";
-        userA.getUser();
+    //แสดงผลออกหน้าlogcat
+    Log.d("OOP_TEST", "   ผลลัพธ์ของ TextNote   ");
+    Log.d("OOP_TEST","ชื่อหัวข้อ : " + myText.getTitle());
+    Log.d("OOP_TEST" , myText.getSummary());
+
+    Log.d("OOP_TEST", "   ผลลัพธ์ของ CheckListNote   ");
+    Log.d("OOP_TEST","ชื่อหัวข้อ : " + myTask.getTitle());
+    Log.d("OOP_TEST" , myTask.getSummary());
 
     }
 
