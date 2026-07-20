@@ -47,6 +47,27 @@ public class MainActivity extends AppCompatActivity {
     Log.d("OOP_TEST","ชื่อหัวข้อ : " + myTask.getTitle());
     Log.d("OOP_TEST" , myTask.getSummary());
 
-    }
+    //เรียกใช้ classUser
+    Log.d("OOP_TEST","Userทดสอบๆๆ ");
+    User normalUser = new User();  //new Ofject of ClassUser
 
+    normalUser.setName("Mumumama");   //use method of User
+    Log.d("OOP_TEST",normalUser.getProfile());
+
+    boolean isPasswordCorrect = normalUser.verityPassword("123456");  //verity Password
+    Log.d("OOP_TEST","Password correct? : " + isPasswordCorrect);
+
+    Log.d("OOP_TEST", "Adminทดสอบๆๆ");
+    Admin myAdmin = new Admin() ;  //new opject of Admin
+    myAdmin.setName("แอดมินเองฮ่าฮ่า");
+    Log.d("OOP_TEST",myAdmin.getProfile());
+    myAdmin.banUser("User888");
+
+    Log.d("OOP_TEST", "premiumUserทดสอบๆๆ");
+    PremiumUser vipUser = new PremiumUser();  //new opject of PremiumUser
+    vipUser.setName("กาก้าก๊าก๋า");
+
+    vipUser.renewSub(); //เรียกใช้method เฉพาะตัวของPremiumUser
+    Log.d("OOP_TEST","Cloud Quota : " + vipUser.checkLimit() + "GB");
+    }
 }
