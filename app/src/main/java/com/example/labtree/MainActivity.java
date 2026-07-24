@@ -1,10 +1,15 @@
 package com.example.labtree;
 
+import android.app.Activity;
+import android.content.Intent;
 import android.util.Log;
 import java.util.List;
 import java.util.ArrayList;
         //import บรรทัด3-5
 import android.os.Bundle;
+import android.view.View;
+import android.widget.Button;
+
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
@@ -12,6 +17,9 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 public class MainActivity extends AppCompatActivity {
+
+    Button mButton ;
+    Button addButton ;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -23,8 +31,33 @@ public class MainActivity extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
+        //event source
+    mButton = findViewById(R.id.button) ;
+    addButton = findViewById(R.id.button2);
+    //event listener, and set event listener to event source
+    mButton.setOnClickListener(new View.OnClickListener() {
+        @Override
+        public void onClick(View v) {
+
+            Intent aboulMe = new Intent(getApplicationContext(), AboulMeActivity.class);
+            startActivity(aboulMe);
+
+        }
+    });
+        addButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+
+                Intent addnote = new Intent(getApplicationContext(), AddNoteActivity.class);
+                startActivity(addnote);
+
+            }
+        });
+
+
+
     //การทำงานของ TextNote
-    TextNote myText = new TextNote();
+    /*TextNote myText = new TextNote();
     myText.setTitle("เขียนโค้ดสนุกมาก");
     myText.setContent("แต่เข้าใจยากไปนิดนึง");
 
@@ -68,6 +101,6 @@ public class MainActivity extends AppCompatActivity {
     vipUser.setName("กาก้าก๊าก๋า");
 
     vipUser.renewSub(); //เรียกใช้method เฉพาะตัวของPremiumUser
-    Log.d("OOP_TEST","Cloud Quota : " + vipUser.checkLimit() + "GB");
+    Log.d("OOP_TEST","Cloud Quota : " + vipUser.checkLimit() + "GB");*/
     }
 }

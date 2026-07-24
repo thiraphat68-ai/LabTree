@@ -15,5 +15,8 @@ public abstract class Note {
         this.title = newTitle ;
     }
     public abstract String getSummary();
+
+    public void setDate(String strOfDate) {
+    }
     //ให้ subClass เขียนต่อ
 }
