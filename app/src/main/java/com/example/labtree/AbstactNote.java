@@ -1,6 +1,6 @@
 package com.example.labtree;
 
-public abstract class Note {
+public abstract class AbstactNote {
     //Attributes
     //ต้องซ่อนข้อมูลเลยใช้ private
     private String title;

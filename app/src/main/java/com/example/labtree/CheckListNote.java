@@ -2,7 +2,7 @@ package com.example.labtree;
 
 import java.util.List;
 
-public class CheckListNote extends Note {
+public class CheckListNote extends AbstactNote {
     private List<String> checkList ;  //เก็บข้อมูลเป็น list แบบ private
     //ใช้สำหรับ get set
     public List<String> getCheckList(){

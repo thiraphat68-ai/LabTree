@@ -1,5 +1,6 @@
 package com.example.labtree;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
@@ -17,9 +18,8 @@ import java.util.Date;
 public class AddNoteActivity extends AppCompatActivity {
     //Atribute
     EditText title , content;
-    Button addNote ;
+    Button addNote , BackButton ;
     TextView showNote ;
-
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -36,10 +36,12 @@ public class AddNoteActivity extends AppCompatActivity {
         content = findViewById(R.id.editTextText2);
         addNote = findViewById(R.id.button4);
         showNote = findViewById(R.id.textView4);
+        BackButton = findViewById(R.id.button3);
 
         addNote.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
+
 
                 String strOfTitle = title.getText().toString();
                 String strOfContent = content.getText().toString();
@@ -54,6 +56,13 @@ public class AddNoteActivity extends AppCompatActivity {
 
                 showNote.setText(tNote.getSummary());
 
+            }
+        });
+        BackButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent backButton = new Intent(getApplicationContext(),MainActivity.class);
+                startActivity(backButton);
             }
         });
 

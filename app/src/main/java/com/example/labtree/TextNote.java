@@ -1,6 +1,6 @@
 package com.example.labtree;
 
-public class TextNote extends Note{
+public class TextNote extends AbstactNote{
     private String content; //ประกาศตัวแปล
     //ใช้ get set
     public String getContent(){
