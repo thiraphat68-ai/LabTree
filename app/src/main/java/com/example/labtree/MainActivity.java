@@ -19,7 +19,9 @@ public class MainActivity extends AppCompatActivity {
 
     Button mButton ;
     Button addButton ;
-
+    public  static List<AbstactNote> noteList = new ArrayList<>(); //ใช้เก็บข้อมูลลิส ที่อื่นสามารถเรียกใช้ได้
+    public  static User currentUser ;  //เก็บว่าใครล้อกอินอยู่
+    //----------------------------------------------------------------------------------
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -30,9 +32,11 @@ public class MainActivity extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
+        //-------------------------------------------------------------------------
         //event source
-    mButton = findViewById(R.id.button) ;
+    //mButton = findViewById(R.id.button) ;
     addButton = findViewById(R.id.button2);
+    //---------------------------------------------------------------------------------
     //event listener, and set event listener to event source
     mButton.setOnClickListener(new View.OnClickListener() {
         @Override
@@ -50,7 +54,9 @@ public class MainActivity extends AppCompatActivity {
             startActivity(Addnote);
         }
     });
-
+    //------------------------------------------------------------------------------------
+    currentUser = new User();
+    currentUser.setName("miko");
 
 
     //การทำงานของ TextNote
