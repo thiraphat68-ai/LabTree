@@ -9,13 +9,9 @@ public class NoteController {
 
     public void saveNote(String strOftitle,String strOfcontent, String strOfdate){
 
-        TextNote tNote = new TextNote();
-        tNote.setTitle(strOftitle);
-        tNote.setDate(strOfdate);
-        tNote.setContent(strOfcontent);
+        TextNote tNote = new TextNote(strOftitle, strOfcontent, strOfdate);
         tNote.setOwner(MainActivity.currentUser); //กำหนดเจ้าของโน๊ต
-        MainActivity.noteList.add(tNote); //เอาโน๊ตไปเก็บในลิส ในmain
+        MainActivity.currentUser.addNote(tNote);
 
-        view.displayTextNote(tNote);
     }
 }

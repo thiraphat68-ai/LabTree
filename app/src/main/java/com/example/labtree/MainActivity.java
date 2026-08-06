@@ -1,14 +1,9 @@
 package com.example.labtree;
 
-import android.app.Activity;
 import android.content.Intent;
-import android.util.Log;
-import java.util.List;
-import java.util.ArrayList;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
-
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
@@ -16,11 +11,8 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 public class MainActivity extends AppCompatActivity {
-
-    Button mButton ;
-    Button addButton ;
-    public  static List<AbstactNote> noteList = new ArrayList<>(); //ใช้เก็บข้อมูลลิส ที่อื่นสามารถเรียกใช้ได้
-    public  static User currentUser ;  //เก็บว่าใครล้อกอินอยู่
+    Button addButton , AddList;
+    public static User currentUser = new User("AOM" , "7063" , "6812247063");
     //----------------------------------------------------------------------------------
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -32,22 +24,25 @@ public class MainActivity extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
-        //-------------------------------------------------------------------------
-        //event source
-    Button addButton = findViewById(R.id.button2);
+    //--------------------------------------------------------------------------------
+    // event source
+    addButton = findViewById(R.id.button2);
+    AddList = findViewById(R.id.button7);
     //---------------------------------------------------------------------------------
     //event listener, and set event listener to event source
-
     addButton.setOnClickListener(new View.OnClickListener() {
         @Override
         public void onClick(View v) {
-            Intent Addnote = new Intent(getApplicationContext(), AddNoteActivity.class);
-            startActivity(Addnote);
+            Intent AddNote = new Intent(getApplicationContext(),AddNoteActivity.class);
+            startActivity(AddNote);
         }
     });
-    //------------------------------------------------------------------------------------
-    currentUser = new User();
-    currentUser.setName("miko");
-
+    AddList.setOnClickListener(new View.OnClickListener() {
+        @Override
+        public void onClick(View view) {
+            Intent intentAddList = new Intent(getApplicationContext(), AddCheckListActivity.class);
+            startActivity(intentAddList);
+        }
+    });
     }
 }

@@ -1,17 +1,23 @@
 package com.example.labtree;
 
-public class TextNote extends AbstactNote{
-    private String content; //ประกาศตัวแปล
-    //ใช้ get set
-    public String getContent(){
-        return content;
-    }
-    public void setContent(String newContent){
-        this.content = newContent ;
+public class TextNote extends AbstractNote{
+    public TextNote(String title , String content){
+        super(title, content);
     }
 
-    @Override //เขียนการทำงานเฉพาะตัวจาก Method แม่
+    public TextNote() {
+    }
+
+    public TextNote(String strOftitle, String strOfcontent, String strOfdate) {
+        super(strOftitle, strOfcontent );
+    }
+
+    @Override
     public String getSummary() {
-        return "สรุปบันทึกข้อความ : "+getTitle() + "(มีเนื้อหาความยาว " + content.length() + " ตัวอังษร )";
+        String content = getContent();
+        if (content == null) {
+            content = " ";
+        }
+        return "(" + formatDate() + ")" + "\nชื่อโน๊ต : "+getTitle() + "\nข้อความ : " + getContent();
     }
 }
