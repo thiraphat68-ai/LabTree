@@ -4,6 +4,9 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
+import android.widget.ImageView;
+import android.widget.ProgressBar;
+
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
@@ -11,7 +14,9 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 public class MainActivity extends AppCompatActivity {
-    Button addButton , AddList;
+    Button addButton , AddList , buttonBrowse ;
+    ImageView logoImage ;
+    ProgressBar LoadData ;
     public static User currentUser = new User("AOM" , "7063" , "6812247063");
     //----------------------------------------------------------------------------------
     @Override
@@ -28,6 +33,9 @@ public class MainActivity extends AppCompatActivity {
     // event source
     addButton = findViewById(R.id.button2);
     AddList = findViewById(R.id.button7);
+    buttonBrowse = findViewById(R.id.Browse);
+    LoadData = findViewById(R.id.ProgressBar);
+    LoadData.setVisibility(View.GONE);
     //---------------------------------------------------------------------------------
     //event listener, and set event listener to event source
     addButton.setOnClickListener(new View.OnClickListener() {
@@ -44,5 +52,34 @@ public class MainActivity extends AppCompatActivity {
             startActivity(intentAddList);
         }
     });
+    buttonBrowse.setOnClickListener(new View.OnClickListener() {
+        @Override
+        public void onClick(View v) {
+            //show progress bar
+            LoadData.setVisibility(View.VISIBLE);
+            //Create Thread
+            new Thread(() -> {
+                //Load data from DB (deley 4 seconds)
+                try{
+                    Thread.sleep(4000);
+                }catch (InterruptedException e){}
+
+                //return to main Thread
+                runOnUiThread(() -> {
+
+                    LoadData.setVisibility(View.GONE);
+                    Intent intentBowse = new Intent(getApplicationContext(), BrowseNoteActivity.class);
+                    startActivity(intentBowse);
+                    finish();
+                });
+
+            }).start();
+        }
+    });
+
+    logoImage = findViewById(R.id.imageView);
+    logoImage.setImageResource(R.drawable.domonn);
+
+
     }
 }

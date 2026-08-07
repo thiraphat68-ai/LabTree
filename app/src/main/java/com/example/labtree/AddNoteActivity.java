@@ -40,6 +40,7 @@ public class AddNoteActivity extends AppCompatActivity {
         showNote = findViewById(R.id.textView);
 
         controller = new NoteController(this);
+        showNote.setMovementMethod(new android.text.method.ScrollingMovementMethod());
 
         //------------------------------------------------
         addNote.setOnClickListener(new View.OnClickListener() {
