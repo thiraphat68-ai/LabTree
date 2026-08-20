@@ -35,7 +35,8 @@ public class MainActivity extends AppCompatActivity {
     AddList = findViewById(R.id.button7);
     buttonBrowse = findViewById(R.id.Browse);
     LoadData = findViewById(R.id.ProgressBar);
-    LoadData.setVisibility(View.GONE);
+
+
     //---------------------------------------------------------------------------------
     //event listener, and set event listener to event source
     addButton.setOnClickListener(new View.OnClickListener() {
@@ -45,6 +46,7 @@ public class MainActivity extends AppCompatActivity {
             startActivity(AddNote);
         }
     });
+
     AddList.setOnClickListener(new View.OnClickListener() {
         @Override
         public void onClick(View view) {
@@ -52,6 +54,7 @@ public class MainActivity extends AppCompatActivity {
             startActivity(intentAddList);
         }
     });
+    LoadData.setVisibility(View.GONE);
     buttonBrowse.setOnClickListener(new View.OnClickListener() {
         @Override
         public void onClick(View v) {
@@ -71,8 +74,8 @@ public class MainActivity extends AppCompatActivity {
                     Intent intentBowse = new Intent(getApplicationContext(), BrowseNoteActivity.class);
                     startActivity(intentBowse);
                     finish();
-                });
 
+                });
             }).start();
         }
     });
